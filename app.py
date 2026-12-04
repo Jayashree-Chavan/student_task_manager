@@ -60,13 +60,16 @@ def login():
 # Logout Route
 @app.route('/logout')
 def logout():
-
     session.clear()
-
     return redirect('/login')
+
 # Dashboard (Home Page)
 @app.route('/')
 def home():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
+    
     connection = get_database_connection()
 
     cursor = connection.cursor()
@@ -120,7 +123,7 @@ def home():
     connection.close()
 
     return render_template(
-        'index.html',
+        "index.html",
         total_students=total_students,
         total_tasks=total_tasks,
         total_assignments=total_assignments,
@@ -132,6 +135,9 @@ def home():
 # Add Students Page
 @app.route('/add_student/', methods=['GET', 'POST'])
 def add_student():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     if request.method == 'POST':
         first_name = request.form['first_name']
@@ -164,6 +170,9 @@ def add_student():
 #Student Page
 @app.route('/students')
 def students():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     connection = get_database_connection()
 
@@ -186,9 +195,12 @@ def students():
     )
 
 
-# Edit  Student Page
+# Edit Student Page
 @app.route('/edit_student/<int:student_id>', methods=['GET', 'POST'])
 def edit_student(student_id):
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Database Connection
     connection = get_database_connection()
@@ -271,6 +283,9 @@ def edit_student(student_id):
 # Delete Student
 @app.route('/delete_student/<int:student_id>')
 def delete_student(student_id):
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Connection
     connection = get_database_connection()
@@ -303,6 +318,9 @@ def delete_student(student_id):
 # Attendance Page
 @app.route('/attendance', methods=['GET', 'POST'])
 def attendance():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create database Connection 
     connection = get_database_connection()
@@ -379,6 +397,9 @@ def attendance():
 # Attendance Report
 @app.route('/attendance_report')
 def attendance_report():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Database connection 
     connection = get_database_connection()
@@ -430,6 +451,9 @@ def attendance_report():
 # Add Task Page 
 @app.route('/add_tasks', methods=['GET', 'POST'])
 def add_task():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Save Task
     if request.method == 'POST':
@@ -488,6 +512,9 @@ def add_task():
 # Task Page
 @app.route('/tasks')
 def tasks():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
     conncetion = get_database_connection()
 
     cusror = conncetion.cursor(dictionary=True)
@@ -517,6 +544,9 @@ def tasks():
 # Assign Task to the Student
 @app.route('/assign_task', methods=['GET', 'POST'])
 def assign_task():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Database connection 
     connection = get_database_connection()
@@ -607,6 +637,9 @@ def assign_task():
 # Student Task Report
 @app.route('/student_tasks')
 def student_tasks():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Database connection 
     connection = get_database_connection()
@@ -664,6 +697,9 @@ def student_tasks():
 # Attendance Summary Report
 @app.route('/attendance_summary')
 def attendance_summary():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Database connection 
     connection = get_database_connection()
@@ -734,6 +770,9 @@ def attendance_summary():
 # Student Performance Report
 @app.route('/performance_report')
 def performance_report():
+    # check user login
+    if 'user_id' not in session:
+        return redirect('/login')
 
     # Create Database connection 
     connection = get_database_connection()
